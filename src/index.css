@@ -23,6 +23,15 @@
   --color-branco-luz: #ffffff;
   --color-branco-frio: #c9d6e8;
 
+  /* ---- Azul-gelo (a luz dos trabalhos) ---------------------------
+     Mais claro e mais frio que o azul da janela, pra grade de
+     trabalhos contrastar com ela sem sair da família. */
+  --color-gelo: #9fd8ff;
+  --color-gelo-claro: #d6f1ff;
+
+  /* ---- Verde (só o selo "aberto a freelas") ---------------------- */
+  --color-verde: #4ade80;
+
   /* ---- Texto -----------------------------------------------------
      Sobre #05070d: titulo ~17:1 · texto ~11:1 · suave ~5,4:1.
      O "suave" só é usado em 14px+ (passa AA). */
@@ -128,6 +137,27 @@
     transition: --cor-lampada 0.5s var(--ease-suave);
   }
 
+  /* Trabalhos: azul claro com ponta quase branca. */
+  .luz-gelo {
+    --luz-base: var(--color-azul-claro);
+    --luz: var(--color-gelo);
+    --luz-quente: var(--color-gelo-claro);
+  }
+
+  /* Títulos em neon (My work, Agora): o Monoton aceso em azul. */
+  .neon-azul {
+    color: var(--color-gelo-claro);
+    text-shadow:
+      0 0 6px color-mix(in oklab, var(--color-azul-claro) 80%, transparent),
+      0 0 18px color-mix(in oklab, var(--color-azul) 70%, transparent),
+      0 0 36px color-mix(in oklab, var(--color-azul) 45%, transparent);
+  }
+
+  /* Anel que pulsa em volta do ponto verde do selo de disponibilidade. */
+  .pulso {
+    animation: pulsar 2s var(--ease-suave) infinite;
+  }
+
   /* Aro do avatar: mais grosso, pra luz vermelha ter corpo. */
   .moldura-redonda {
     border-radius: 50%;
@@ -176,9 +206,22 @@
   }
 }
 
+@keyframes pulsar {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  80%,
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .moldura-luz,
-  .cursor-piscando {
+  .cursor-piscando,
+  .pulso {
     animation: none;
   }
   .moldura-luz {

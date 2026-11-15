@@ -2,6 +2,8 @@
 
 Página única e estática: uma janelinha central, estilo terminal, com um facho
 de **luz azul correndo na borda**, e a lista dos três domínios do nick `zeno`.
+Embaixo dela, **My work** (os sites de clientes que estão no ar, em telinhas
+com luz azul-gelo) e **Agora** (o que está em andamento).
 
 Este repositório é só o `.net`. Os outros dois (`zeno.dev.br` e `zeno.blog.br`)
 são projetos separados — ver "Os outros dois domínios" no fim.
@@ -10,7 +12,7 @@ são projetos separados — ver "Os outros dois domínios" no fim.
 
 - Vite + React + TypeScript
 - Tailwind CSS v4 (config no CSS, via `@theme` em `src/index.css`)
-- Sem backend, sem imagens: a página inteira é CSS + texto (~62 kB gzip)
+- Sem backend: a página é CSS + texto + a foto de perfil (~70 kB gzip de JS e CSS)
 - À parte, um script Node em `lampada/` controla a lâmpada inteligente da
   casa; a página `/luz` do site é só o painel dele (ver "A lâmpada")
 
@@ -60,7 +62,8 @@ src/
     Avatar.tsx        foto de perfil com o facho vermelho
     Digitando.tsx     efeito de digitação em loop
     LinhaDominio.tsx  cada linha da lista de domínios
-    Trabalhos.tsx     as duas telinhas com o facho branco
+    Trabalhos.tsx     "My work": uma telinha por site no ar + "ver todos"
+    Agora.tsx         "Agora": o que está em andamento, como saída de terminal
     PainelLuz.tsx     o painel da lâmpada
   index.css           tema (@theme) + a animação da borda (.moldura-luz)
   App.tsx · main.tsx  a página inicial
@@ -79,13 +82,15 @@ O giro depende de `@property --angulo` — sem ele o navegador não interpola um
 parada, o que é um fallback aceitável. Com `prefers-reduced-motion: reduce`,
 a borda e o cursor param de animar de propósito.
 
-A cor e a velocidade são variáveis, então a mesma animação serve os três usos:
+A cor e a velocidade são variáveis, então a mesma animação serve todos os usos:
 
 | Classe | Onde | Luz |
 | --- | --- | --- |
 | `.moldura-luz` | a janela principal | azul (padrão) |
 | `+ .luz-vermelha` | a foto de perfil | vermelha |
-| `+ .luz-branca` | as duas telinhas | branca |
+| `+ .luz-gelo` | as telinhas de "My work" | azul-gelo |
+| `+ .luz-branca` | (sobra para uso futuro) | branca |
+| `+ .luz-lampada` | o painel `/luz` | a cor atual da lâmpada |
 
 `.giro-rapido` (4s) e `.giro-lento` (9s) mudam só a velocidade. Como o avatar
 é uma foto inteiramente vermelha, ele leva um anel escuro entre a foto e a
@@ -107,12 +112,18 @@ de novo o recorte com Pillow, mantendo o nome `perfil.webp`.
 
 ## Editar depois
 
-- **Frases do terminal, papel, domínios:** `src/data/site.ts`.
-- **Quando o `.dev` e o `.blog` subirem:** trocar `estado: 'em breve'` para
-  `'no ar'` no mesmo arquivo.
-- **Links de GitHub / LinkedIn / e-mail:** preencher a `url` em `redes` — item
-  com url vazia não é renderizado. Hoje estão todos vazios, então o rodapé de
-  redes nem aparece.
+Tudo em `src/data/site.ts`:
+
+- **`site`:** frases do terminal, papel, `stack` (a linha `~/stack`), `cidade`
+  e `disponibilidade` (o selo verde "aberto a freelas"; `''` esconde).
+- **`dominios`:** os três domínios. O `.dev` e o `.blog` já são links: só
+  passam a abrir depois que esses sites forem publicados.
+- **`trabalhos`:** entra só site que está no ar. Os outros (e os apps) ficam
+  no portfólio, para onde aponta a telinha "ver todos" (`todosOsTrabalhos`).
+- **`agora`:** uma linha por item, com a `tag` em azul na frente. Vale
+  revisar todo mês.
+- **`redes`:** GitHub e LinkedIn preenchidos. O e-mail está vazio de
+  propósito; item com `url` vazia não aparece.
 - **Cores e fontes:** o bloco `@theme` no topo de `src/index.css`. A fonte do
   logotipo é a `--font-marca` (Chakra Petch itálico); trocar exige mexer
   também no `<link>` do Google Fonts em `index.html`.
@@ -213,8 +224,13 @@ qual é ao ler o estado pela primeira vez. Em dev, a página fica em
 
 ## Os outros dois domínios
 
-- `zeno.dev.br` — portfólio/projetos. Repositório separado, mesma stack.
-- `zeno.blog.br` — blog de estudos. Repositório separado; conteúdo em Markdown.
+- `zeno.dev.br` — portfólio com várias páginas (projetos, serviços, stack,
+  agora, contato). Pasta `zeno-dev`, mesma stack (React + Vite) com rotas.
+- `zeno.blog.br` — caderno de estudos em Astro: posts em Markdown, trilhas,
+  revisão espaçada e busca. Pasta `zeno-blog`.
+
+Publique os dois antes de divulgar o `.net`: até lá, os links para eles não
+abrem.
 
 O que os três compartilham hoje é a paleta e a tipografia (bloco `@theme`).
 Se um dia virarem muitos, vale extrair esse bloco para um pacote comum — mas

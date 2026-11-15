@@ -19,6 +19,15 @@ export default function Janela() {
           <span className="ml-1 font-mono text-[0.72rem] text-fraco">
             {site.nick}@web
           </span>
+          {site.disponibilidade && (
+            <span className="ml-auto flex items-center gap-1.5 font-mono text-[0.65rem] text-verde">
+              <span className="relative flex size-1.5" aria-hidden>
+                <span className="pulso absolute inset-0 rounded-full bg-verde" />
+                <span className="relative size-1.5 rounded-full bg-verde" />
+              </span>
+              {site.disponibilidade}
+            </span>
+          )}
         </div>
 
         <div className="px-6 pb-6 pt-6">
@@ -29,11 +38,23 @@ export default function Janela() {
                 {site.titulo}
               </h1>
               <p className="mt-1 text-[0.82rem] text-texto">{site.papel}</p>
+              <p className="mt-0.5 font-mono text-[0.68rem] text-fraco">
+                {site.cidade}
+              </p>
             </div>
           </div>
 
-          <div className="mt-4">
+          <div className="mt-4 space-y-1">
             <Digitando linhas={site.linhas} />
+            <p className="font-mono text-[0.72rem] leading-relaxed text-suave">
+              <span className="text-azul-claro">~/stack</span>{' '}
+              {site.stack.map((item, i) => (
+                <span key={item}>
+                  {i > 0 && <span className="text-fraco"> · </span>}
+                  {item}
+                </span>
+              ))}
+            </p>
           </div>
 
           <div className="my-5 h-px bg-gradient-to-r from-transparent via-azul/25 to-transparent" />
@@ -50,9 +71,11 @@ export default function Janela() {
                 <a
                   key={rede.nome}
                   href={rede.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="font-mono text-[0.75rem] text-suave transition-colors hover:text-azul-claro"
                 >
-                  {rede.nome}
+                  {rede.nome} <span aria-hidden>↗</span>
                 </a>
               ))}
             </div>
