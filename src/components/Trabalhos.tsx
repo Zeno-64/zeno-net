@@ -1,4 +1,4 @@
-import { todosOsTrabalhos, tituloTrabalhos, trabalhos } from '../data/site'
+import { tituloTrabalhos, trabalhos } from '../data/site'
 
 /** Telinhas na mesma linguagem da janela principal, agora com o facho
  *  azul-gelo (`.luz-gelo`), cada uma linkando para um site publicado.
@@ -49,23 +49,6 @@ export default function Trabalhos() {
             </div>
           </a>
         ))}
-
-        <a
-          href={todosOsTrabalhos.url}
-          className="group flex flex-col justify-between rounded-[18px] border border-dashed border-azul/35 bg-azul/[0.04] px-3 py-3 transition duration-300 ease-suave hover:border-azul-claro/70 hover:bg-azul/[0.1]"
-        >
-          <span className="truncate font-mono text-[0.6rem] text-suave">
-            {todosOsTrabalhos.host}
-          </span>
-          <span>
-            <span className="block font-marca text-[0.95rem] font-bold italic leading-tight tracking-[-0.02em] text-azul-claro transition-colors group-hover:text-ciano">
-              {todosOsTrabalhos.rotulo} →
-            </span>
-            <span className="mt-1 block text-[0.72rem] leading-snug text-suave">
-              {todosOsTrabalhos.descricao}
-            </span>
-          </span>
-        </a>
       </div>
     </section>
   )

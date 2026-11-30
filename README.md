@@ -116,10 +116,11 @@ Tudo em `src/data/site.ts`:
 
 - **`site`:** frases do terminal, papel, `stack` (a linha `~/stack`), `cidade`
   e `disponibilidade` (o selo verde "aberto a freelas"; `''` esconde).
-- **`dominios`:** os três domínios. O `.dev` e o `.blog` já são links: só
-  passam a abrir depois que esses sites forem publicados.
-- **`trabalhos`:** entra só site que está no ar. Os outros (e os apps) ficam
-  no portfólio, para onde aponta a telinha "ver todos" (`todosOsTrabalhos`).
+- **`dominios`:** por enquanto só o `.net` (sem link). Os links para
+  `zeno.dev.br` e `zeno.blog.br` foram removidos até esses sites irem ao ar;
+  para voltar, basta readicionar as entradas aqui.
+- **`trabalhos`:** entra só site que está no ar. A telinha "ver todos"
+  (que apontava para `zeno.dev.br/projetos`) foi removida junto.
 - **`agora`:** uma linha por item, com a `tag` em azul na frente. Vale
   revisar todo mês.
 - **`redes`:** GitHub e LinkedIn preenchidos. O e-mail está vazio de

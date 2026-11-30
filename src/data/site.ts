@@ -9,7 +9,6 @@ export const site = {
     'construindo coisas para a web',
     'backend de dia, front de noite',
     'aprendendo em público',
-    'três domínios, um nick',
   ],
   /** Selo verde da janela. Deixe '' para esconder. */
   disponibilidade: 'aberto a freelas',
@@ -36,7 +35,7 @@ export type Trabalho = {
 export const tituloTrabalhos = 'My work'
 
 /** Só entra aqui site que está no ar. Os entregues sem domínio público
- *  (e os apps) ficam no portfólio, em zeno.dev.br/projetos. */
+ *  (e os apps) ficam fora da lista por enquanto. */
 export const trabalhos: Trabalho[] = [
   {
     nome: 'CleduArt',
@@ -70,14 +69,6 @@ export const trabalhos: Trabalho[] = [
   },
 ]
 
-/** A última telinha da grade: leva para a lista completa no portfólio. */
-export const todosOsTrabalhos = {
-  rotulo: 'ver todos',
-  host: 'zeno.dev.br/projetos',
-  url: 'https://zeno.dev.br/projetos',
-  descricao: 'Sites, apps, extensão e o que está no forno',
-}
-
 export type Dominio = {
   host: string
   url: string
@@ -95,18 +86,6 @@ export const dominios: Dominio[] = [
     descricao: 'aqui — a porta de entrada',
     atual: true,
     estado: 'você está aqui',
-  },
-  {
-    host: 'zeno.dev.br',
-    url: 'https://zeno.dev.br',
-    descricao: 'portfólio: projetos, código e serviços',
-    estado: 'portfólio',
-  },
-  {
-    host: 'zeno.blog.br',
-    url: 'https://zeno.blog.br',
-    descricao: 'estudos, anotações e trilhas',
-    estado: 'blog',
   },
 ]
 
