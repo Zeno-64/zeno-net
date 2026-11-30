@@ -3,7 +3,7 @@
 Página única e estática: uma janelinha central, estilo terminal, com um facho
 de **luz azul correndo na borda**, e a lista dos três domínios do nick `zeno`.
 Embaixo dela, **My work** (os sites de clientes que estão no ar, em telinhas
-com luz azul-gelo) e **Agora** (o que está em andamento).
+com luz azul-gelo) (a seção **Agora** e os links de GitHub/LinkedIn foram removidos por enquanto).
 
 Este repositório é só o `.net`. Os outros dois (`zeno.dev.br` e `zeno.blog.br`)
 são projetos separados — ver "Os outros dois domínios" no fim.
@@ -54,7 +54,7 @@ index.html    a porta de entrada (/)
 luz.html      o painel da lâmpada (/luz) — ver "A lâmpada"
 src/
   data/site.ts        TODO o conteúdo editável (nick, frases, domínios,
-                      redes, perfil, trabalhos)
+                      perfil, trabalhos)
   data/luz.ts         porta do script da lâmpada, cores rápidas, intervalo
   components/
     Fundo.tsx         brilho azul + malha do fundo (decorativo)
@@ -62,8 +62,7 @@ src/
     Avatar.tsx        foto de perfil com o facho vermelho
     Digitando.tsx     efeito de digitação em loop
     LinhaDominio.tsx  cada linha da lista de domínios
-    Trabalhos.tsx     "My work": uma telinha por site no ar + "ver todos"
-    Agora.tsx         "Agora": o que está em andamento, como saída de terminal
+    Trabalhos.tsx     "My work": uma telinha por site no ar
     PainelLuz.tsx     o painel da lâmpada
   index.css           tema (@theme) + a animação da borda (.moldura-luz)
   App.tsx · main.tsx  a página inicial
@@ -121,10 +120,8 @@ Tudo em `src/data/site.ts`:
   para voltar, basta readicionar as entradas aqui.
 - **`trabalhos`:** entra só site que está no ar. A telinha "ver todos"
   (que apontava para `zeno.dev.br/projetos`) foi removida junto.
-- **`agora`:** uma linha por item, com a `tag` em azul na frente. Vale
-  revisar todo mês.
-- **`redes`:** GitHub e LinkedIn preenchidos. O e-mail está vazio de
-  propósito; item com `url` vazia não aparece.
+- **Agora e redes:** a seção `agora` (componente `Agora.tsx`) e a lista `redes`
+  (GitHub, LinkedIn) foram removidas; recuperáveis pelo histórico do git.
 - **Cores e fontes:** o bloco `@theme` no topo de `src/index.css`. A fonte do
   logotipo é a `--font-marca` (Chakra Petch itálico); trocar exige mexer
   também no `<link>` do Google Fonts em `index.html`.

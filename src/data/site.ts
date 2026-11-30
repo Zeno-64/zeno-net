@@ -88,20 +88,3 @@ export const dominios: Dominio[] = [
     estado: 'você está aqui',
   },
 ]
-
-/** O que está em andamento — vira o bloco "Agora". Uma linha por item,
- *  curta; o `tag` aparece em azul na frente. */
-export const agora = [
-  { tag: 'trabalho', texto: 'engenharia de backend na Hotmart' },
-  { tag: 'app', texto: 'app clínico para nutricionista, com área do paciente' },
-  { tag: 'app', texto: 'receitas e estoque da casa, offline e em família' },
-  { tag: 'extensão', texto: 'ZapFlow: CRM dentro do WhatsApp Web' },
-  { tag: 'estudo', texto: 'jogos antigos rodando no navegador' },
-]
-
-/** Preencher a `url` para o link aparecer; item com url vazia é ignorado. */
-export const redes = [
-  { nome: 'GitHub', url: 'https://github.com/Zeno-64' },
-  { nome: 'LinkedIn', url: 'https://www.linkedin.com/in/kevin-baradelli/' },
-  { nome: 'E-mail', url: '' },
-].filter((rede) => rede.url !== '')

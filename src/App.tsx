@@ -1,4 +1,3 @@
-import Agora from './components/Agora'
 import Fundo from './components/Fundo'
 import Janela from './components/Janela'
 import Trabalhos from './components/Trabalhos'
@@ -10,7 +9,6 @@ export default function App() {
       <Fundo />
       <Janela />
       <Trabalhos />
-      <Agora />
       <footer className="font-mono text-[0.68rem] text-fraco">
         © {new Date().getFullYear()} {site.titulo} · {site.cidade}
       </footer>

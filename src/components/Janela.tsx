@@ -1,7 +1,7 @@
 import Avatar from './Avatar'
 import Digitando from './Digitando'
 import LinhaDominio from './LinhaDominio'
-import { dominios, redes, site } from '../data/site'
+import { dominios, site } from '../data/site'
 
 /** A janelinha central, com o facho de luz azul correndo na borda
  *  (a animação está em `.moldura-luz`, no index.css). */
@@ -64,22 +64,6 @@ export default function Janela() {
               <LinhaDominio key={dominio.host} dominio={dominio} />
             ))}
           </nav>
-
-          {redes.length > 0 && (
-            <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1 border-t border-white/[0.06] pt-4">
-              {redes.map((rede) => (
-                <a
-                  key={rede.nome}
-                  href={rede.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-[0.75rem] text-suave transition-colors hover:text-azul-claro"
-                >
-                  {rede.nome} <span aria-hidden>↗</span>
-                </a>
-              ))}
-            </div>
-          )}
         </div>
       </div>
     </div>
