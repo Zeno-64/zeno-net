@@ -10,8 +10,9 @@ export default defineConfig({
   server: { port: 5180 },
   build: {
     rollupOptions: {
-      // Duas páginas: a entrada (/) e o controle da lâmpada (/luz).
-      input: { inicio: pagina('index.html'), luz: pagina('luz.html') },
+      // Só a entrada (/) vai para o público. O painel da lâmpada (luz.html)
+      // existe apenas no `npm run dev` e não é publicado.
+      input: { inicio: pagina('index.html') },
     },
   },
 })

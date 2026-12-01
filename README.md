@@ -14,7 +14,7 @@ são projetos separados — ver "Os outros dois domínios" no fim.
 - Tailwind CSS v4 (config no CSS, via `@theme` em `src/index.css`)
 - Sem backend: a página é CSS + texto + a foto de perfil (~70 kB gzip de JS e CSS)
 - À parte, um script Node em `lampada/` controla a lâmpada inteligente da
-  casa; a página `/luz` do site é só o painel dele (ver "A lâmpada")
+  casa; a página `/luz` é só o painel dele, só em dev (ver "A lâmpada")
 
 ## Rodar localmente
 
@@ -128,9 +128,10 @@ Tudo em `src/data/site.ts`:
 
 ## A lâmpada (`/luz`)
 
-Além da porta de entrada, o site tem uma página escondida, `/luz`, que
+Além da porta de entrada, o repositório tem uma página, `/luz`, que
+**não é publicada** (fora do build; só existe no `npm run dev`) e
 controla a lâmpada inteligente da Positivo: liga e desliga, brilho, branco
-quente ou frio e cor. Ela não é linkada de lugar nenhum e tem `noindex`.
+quente ou frio e cor. 
 
 O site é estático e público, então quem fala com a lâmpada não é ele — é um
 script Node rodando **no seu computador**, em `127.0.0.1:3131`. A página
@@ -218,7 +219,7 @@ O script roda os `.ts` direto no Node 22 (sem passo de build), por isso os
 imports levam a extensão `.ts`. As faixas de brilho e cor variam entre
 lâmpadas Tuya antigas (dps 1–5) e atuais (dps 20–24); o script descobre
 qual é ao ler o estado pela primeira vez. Em dev, a página fica em
-`http://localhost:5180/luz.html`; no Cloudflare, `/luz` já serve `luz.html`.
+`http://localhost:5180/luz.html`. No build/deploy ela não entra: só `/` é público.
 
 ## Os outros dois domínios
 
