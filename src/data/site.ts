@@ -4,11 +4,12 @@ export const site = {
   nick: 'zeno',
   titulo: 'Zeno',
   papel: 'Desenvolvedor',
-  /** Linhas que o terminal digita, em loop. Mantenha curtas (~40 caracteres). */
+  /** Linhas que o terminal digita, em loop. Frases longas quebram em mais de uma linha. */
   linhas: [
     'uma árvore que queira tocar os céus precisa ter raízes tão profundas a ponto de tocar os infernos',
-    'backend de dia, front de noite',
-    'aprendendo em público',
+    'o caminho para cima e para baixo é um só',
+    'é preciso ter caos dentro de si para dar à luz uma estrela dançante',
+    'a vida só se entende olhando para trás, mas se vive olhando para a frente',
   ],
   /** Selo verde da janela. Deixe '' para esconder. */
   disponibilidade: 'aberto a freelas',
