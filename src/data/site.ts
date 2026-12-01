@@ -6,7 +6,7 @@ export const site = {
   papel: 'Desenvolvedor',
   /** Linhas que o terminal digita, em loop. Mantenha curtas (~40 caracteres). */
   linhas: [
-    'construindo coisas para a web',
+    'uma árvore que queira tocar os céus precisa ter raízes tão profundas a ponto de tocar os infernos',
     'backend de dia, front de noite',
     'aprendendo em público',
   ],
