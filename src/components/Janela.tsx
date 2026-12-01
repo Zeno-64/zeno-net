@@ -1,7 +1,7 @@
 import Avatar from './Avatar'
 import Digitando from './Digitando'
 import LinhaDominio from './LinhaDominio'
-import { dominios, site } from '../data/site'
+import { contato, dominios, site } from '../data/site'
 
 /** A janelinha central, com o facho de luz azul correndo na borda
  *  (a animação está em `.moldura-luz`, no index.css). */
@@ -64,6 +64,17 @@ export default function Janela() {
               <LinhaDominio key={dominio.host} dominio={dominio} />
             ))}
           </nav>
+
+          <div className="mt-5 border-t border-white/[0.06] pt-4">
+            <a
+              href={`https://wa.me/${contato.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-[0.75rem] text-suave transition-colors hover:text-azul-claro"
+            >
+              {contato.telefone} <span aria-hidden>↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>

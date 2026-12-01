@@ -89,3 +89,9 @@ export const dominios: Dominio[] = [
     estado: 'você está aqui',
   },
 ]
+
+/** Contato mostrado no rodapé da janela. `whatsapp` só com dígitos (DDI+DDD+número). */
+export const contato = {
+  telefone: '+55 11 97873-3134',
+  whatsapp: '5511978733134',
+} as const

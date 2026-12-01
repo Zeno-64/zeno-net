@@ -120,6 +120,7 @@ Tudo em `src/data/site.ts`:
   para voltar, basta readicionar as entradas aqui.
 - **`trabalhos`:** entra só site que está no ar. A telinha "ver todos"
   (que apontava para `zeno.dev.br/projetos`) foi removida junto.
+- **`contato`:** telefone exibido na janela, com link para o WhatsApp.
 - **Agora e redes:** a seção `agora` (componente `Agora.tsx`) e a lista `redes`
   (GitHub, LinkedIn) foram removidas; recuperáveis pelo histórico do git.
 - **Cores e fontes:** o bloco `@theme` no topo de `src/index.css`. A fonte do
